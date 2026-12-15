@@ -1,8 +1,29 @@
-version: '3.9'
+version: '3.8'
 services:
+  web:
+    build:
+      context: ./
+      dockerfile: Dockerfile.dev
+    image: web-demo
+    restart: always
+    ports:
+      - 4001:4001
+    env_file: ./.env
+    environment:
+      - NODE_ENV=development
+      - DATABASE_HOST=localhost
+      - DATABASE_PORT=5432
+      - DATABASE_USER=tailor
+      - DATABASE_PASSWORD=OTvm6ewxujQCJYa1oNMJOVXp9oMQymwo
+      - DATABASE_DB=DBTailor
+      - DATABASE_SYNC=true
+      - DATABASE_AUTOLOAD=true
+    depends_on:
+      - postgres
+
   postgres:
-    container_name: postgres_container
     image: postgres
+    container_name: postgres_container
     restart: always
     ports:
       - '5432:5432'
@@ -12,3 +33,4 @@ services:
       - POSTGRES_PASSWORD=OTvm6ewxujQCJYa1oNMJOVXp9oMQymwo
     volumes:
       - ./docker-volumes/postgres:/var/lib/postgresql
+# popor1718

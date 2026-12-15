@@ -34,4 +34,6 @@ export class ClientBookingService {
   ) {
     return this.findBookingDetailProvider.findAll(registration, telDto, limit);
   }
+
+  public updateAge() {}
 }

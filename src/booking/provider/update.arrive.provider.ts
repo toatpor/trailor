@@ -1,7 +1,7 @@
 import { ConflictException, RequestTimeoutException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { BookingEntity } from '../booking.entity';
-import { Raw, Repository } from 'typeorm';
+import { LessThanOrEqual, Repository } from 'typeorm';
 import { BookingStatus } from '../enums/booking.status';
 import { Injectable } from '@nestjs/common';
 
@@ -15,7 +15,7 @@ export class UpdateArriveProvider {
   public async updateStatusToDepart() {
     const booking = await this.bookingRepository.find({
       where: {
-        arriveDate: Raw((alias) => `Date(${alias}) <= CURRENT_DATE`),
+        arriveDate: LessThanOrEqual(new Date()),
         status: 'depart' as BookingStatus,
       },
     });

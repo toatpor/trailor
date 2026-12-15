@@ -1,10 +1,11 @@
 
-PATCH http://localhost:3000/vehicle/updateVehicle/37
+PATCH http://localhost:3000/vehicle/updateVehicle/424	
 Content-Type: application/json
 {
-    // "brand": "toyota",
-//    "registration": "4ขจ6639"
-//    "owner": 73
-"model": "e200"
+    // "brand": "honda",
+    // "model": "c300"
+    
+   "registration": "งว3556"
+//    "owner": 884
 }
-
+    

@@ -10,7 +10,7 @@ import {
   IsEnum,
 } from 'class-validator';
 import { UserSex } from '../enums/sex.enum';
-import { NotGreater } from './shouldGreater';
+// import { NotGreater } from './shouldGreater';
 
 export class CreateUserDto {
   @IsString()
@@ -20,7 +20,7 @@ export class CreateUserDto {
   name: string;
 
   @IsString()
-  @IsOptional()
+  @IsNotEmpty()
   @MinLength(1)
   @MaxLength(96)
   lastName: string;
@@ -39,7 +39,7 @@ export class CreateUserDto {
 
   @IsNumber()
   @IsInt()
-  @NotGreater()
   @IsOptional()
-  age: number = new Date().getFullYear() - 18;
+  // @NotGreater()
+  age: number = new Date().getFullYear() - 20;
 }

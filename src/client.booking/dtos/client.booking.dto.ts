@@ -2,6 +2,7 @@ import { IntersectionType } from '@nestjs/mapped-types';
 import {
   IsBoolean,
   IsEnum,
+  IsInt,
   IsNotEmpty,
   IsNumber,
   IsOptional,
@@ -39,9 +40,18 @@ export class ClientBookingDto extends IntersectionType(
   @IsBoolean()
   transit: boolean = false;
 
+  @IsInt()
+  @IsNotEmpty()
+  price: number;
+
+  @IsInt()
+  @IsNotEmpty()
+  deposits: number;
+
+  @IsInt()
   @IsOptional()
-  @IsBoolean()
-  isBig: boolean = false;
+  cost: number = 0;
+
   // @IsNumber()
   // @IsNotEmpty()
   // vehicle: number;

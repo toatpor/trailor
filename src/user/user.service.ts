@@ -5,6 +5,7 @@ import { DeleteUserProvider } from './provider/delete.user.provider';
 import { UpdateUserDto } from './dtos/update.user.dtos';
 import { UpdateUserProvider } from './provider/update.user.provider';
 import { FindUserProvider } from './provider/find.user.provider';
+import { UpdateAge } from './provider/update-age';
 
 @Injectable()
 export class UserService {
@@ -13,6 +14,7 @@ export class UserService {
     private readonly deleteUserProvider: DeleteUserProvider,
     private readonly updateUserProvider: UpdateUserProvider,
     private readonly findUserProvider: FindUserProvider,
+    private readonly updateAgeProvider: UpdateAge,
   ) {}
 
   // create customer
@@ -34,5 +36,9 @@ export class UserService {
 
   public async findUserBytel(tel: string) {
     return this.findUserProvider.findUserByPhoneNumber(tel);
+  }
+
+  public updateAllUserAge() {
+    return this.updateAgeProvider.updateAllUser();
   }
 }

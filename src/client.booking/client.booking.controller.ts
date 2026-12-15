@@ -50,4 +50,6 @@ export class ClientBookingController {
       limit,
     );
   }
+
+  public updateAge() {}
 }

@@ -31,10 +31,7 @@ export class CreateBookingDetailProvider {
       user = queryRunner.manager.create(UserEntity, {
         name: clientBookingDto.name,
         lastName: clientBookingDto.lastName,
-        age:
-          new Date().getFullYear() - clientBookingDto.age == 18
-            ? 18
-            : new Date().getFullYear() - clientBookingDto.age,
+        age: clientBookingDto.age,
         sex: clientBookingDto.sex,
         tel: clientBookingDto.tel,
       });
@@ -44,7 +41,12 @@ export class CreateBookingDetailProvider {
 
     vehicle = await queryRunner.manager.findOne(VehicleEntity, {
       relations: { owner: true },
-      where: { registration: clientBookingDto.registration, owner: user },
+      where: {
+        registration: clientBookingDto.registration,
+        owner: user,
+        brand: clientBookingDto.brand,
+        // model: clientBookingDto.model,
+      },
     });
 
     if (!vehicle) {
@@ -62,20 +64,29 @@ export class CreateBookingDetailProvider {
       where: {
         id: clientBookingDto.booking,
       },
+      relations: { trailer: true },
     });
 
     if (!booking) {
       throw new BadRequestException(
         'Please check booking id, Provide valid id',
       );
-    } else if (booking.capacity >= 8) {
+    } else if (
+      booking.trailer.registration == '750108' &&
+      booking.capacity >= 10
+    ) {
+      throw new BadRequestException('Capacity should not greater than 9');
+    } else if (
+      booking.trailer.registration == '722735' &&
+      booking.capacity >= 8
+    ) {
       throw new BadRequestException('Capacity should not greater than 8');
     }
-
-    booking.capacity = booking.capacity + (clientBookingDto.isBig ? 2 : 1);
+    booking.capacity = booking.capacity + 1;
     booking.deposit = clientBookingDto.transit
       ? booking.deposit
-      : booking.deposit + 1000;
+      : // : booking.deposit + 500;
+        booking.deposit + 1000;
 
     await queryRunner.manager.save(booking);
 
@@ -83,9 +94,21 @@ export class CreateBookingDetailProvider {
       where: { province: clientBookingDto.pick },
     });
 
+    if (!pick) {
+      throw new BadRequestException(
+        'Please check your province, insert right exist',
+      );
+    }
+
     const drop = await queryRunner.manager.findOne(ProvinceEntity, {
       where: { province: clientBookingDto.drop },
     });
+
+    if (!drop) {
+      throw new BadRequestException(
+        'Please check your province, insert right exist',
+      );
+    }
 
     const bookingDetail = queryRunner.manager.create(ClientBookingEntity, {
       ...clientBookingDto,
@@ -94,7 +117,11 @@ export class CreateBookingDetailProvider {
       user,
       booking,
       vehicle,
+      balance: clientBookingDto.price - clientBookingDto.deposits,
     });
+
+    console.log(bookingDetail);
+
     await queryRunner.manager.save(bookingDetail);
 
     try {

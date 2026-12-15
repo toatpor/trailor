@@ -54,7 +54,7 @@ export class UserEntity {
     type: 'int2',
     nullable: false,
     width: 4,
-    default: 18,
+    default: new Date().getFullYear(),
   })
   age: number;
 

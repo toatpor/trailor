@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { BookingEntity } from '../booking.entity';
-import { Raw, Repository } from 'typeorm';
+import { LessThanOrEqual, Repository } from 'typeorm';
 import { BookingStatus } from '../enums/booking.status';
 
 @Injectable()
@@ -16,9 +16,12 @@ export class UpdateDepartProvider {
   ) {}
 
   public async updateStatusToDepart() {
+    // console.log(set(new Date(), { hours: 14 }));
+
     const booking = await this.bookingRepository.find({
       where: {
-        departureDate: Raw((alias) => `Date(${alias}) <= CURRENT_DATE`),
+        // departureDate: Raw((alias) => `Date(${alias}) <= CURRENT_DATE`),
+        departureDate: LessThanOrEqual(new Date()),
         status: 'pending' as BookingStatus,
       },
     });

@@ -43,11 +43,23 @@ export class UpdateBookingDetailProvider {
     bookingDetail.remark =
       clientBookingUpdateDto.remark ?? bookingDetail.remark;
 
+    bookingDetail.deposits =
+      clientBookingUpdateDto.deposits ?? bookingDetail.deposits;
+
+    bookingDetail.cost = clientBookingUpdateDto.cost ?? bookingDetail.cost;
+
+    bookingDetail.price = clientBookingUpdateDto.price ?? bookingDetail.price;
+    bookingDetail.balance = clientBookingUpdateDto.price
+      ? clientBookingUpdateDto.price - bookingDetail.deposits
+      : bookingDetail.balance;
+
     // changing booking capacity and deposit
+
     if (clientBookingUpdateDto.booking) {
       const booking = await this.bookingService.getBookingById(
         clientBookingUpdateDto.booking,
       );
+
       if (!booking || booking.capacity >= 8)
         throw new BadRequestException(
           'Capacity should not greater than 8 or booking id was not exist',

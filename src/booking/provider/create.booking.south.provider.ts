@@ -2,7 +2,7 @@ import { ConflictException, Injectable } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { BookingEntity } from '../booking.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { addDays, addHours } from 'date-fns';
+import { addDays, subHours } from 'date-fns';
 import { RegionServiceService } from 'src/region/region.service.service';
 import { RegionsEnum } from 'src/common/enums/region.enum';
 import { TrailerService } from 'src/trailer/tralier.service';
@@ -29,14 +29,18 @@ export class CreateMultipleBooking {
     let count = 1;
 
     while (numberBooking > 0) {
-      departDate.push(addDays(addHours(new Date(date), 7), manyDay * count));
+      departDate.push(addDays(new Date(date), manyDay * count));
       numberBooking -= 1;
       count += 1;
     }
 
-    const arriveDate = departDate.map((x) => addDays(x, 2));
+    const arriveDate = departDate.map((x) =>
+      addDays(x, createMultipleBookingDto.from == 'south' ? 2 : 1),
+    );
 
     for (const [index, element] of departDate.entries()) {
+      console.log(element);
+
       const from = await this.regionService.findByRegion(
         createMultipleBookingDto.from as RegionsEnum,
       );
@@ -60,20 +64,17 @@ export class CreateMultipleBooking {
         !province ||
         province.length !== createMultipleBookingDto.province.length
       )
-        throw new ConflictException(
-          'Please check  your trailer Id, provide valid Id',
-        );
-
+        throw new ConflictException('shit');
       const booking = this.bookingRepository.create({
-        departureDate: element,
-        arriveDate: arriveDate[index],
+        departureDate: subHours(element, 7),
+        arriveDate: subHours(arriveDate[index], 7),
         from,
         to,
         trailer,
         province,
       });
 
-      await this.bookingRepository.save(booking);
+      // await this.bookingRepository.save(booking);
     }
   }
 }

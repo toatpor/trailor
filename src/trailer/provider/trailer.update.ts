@@ -17,10 +17,11 @@ export class TrailerUpdate {
 
   public async update(id: number, updateTrailerDto: UpdateTrailerDto) {
     const trailer = await this.trailerRepository.findOne({ where: { id } });
-    if (!trailer)
-      throw new BadRequestException(
-        'Please check your trailer id, Provide valid id',
-      );
+    trailer.registration =
+      updateTrailerDto.registration ?? trailer.registration;
+    throw new BadRequestException(
+      'Please check your trailer id, Provide valid id',
+    );
 
     trailer.actExpire =
       (updateTrailerDto.actExpire as unknown as Date) ?? trailer.actExpire;

@@ -33,9 +33,10 @@ export class CreateUserProvider {
       name: createUserDto.name,
       lastName: createUserDto.lastName,
       tel: createUserDto.tel,
-      age: createUserDto.age
-        ? new Date().getFullYear() - createUserDto.age
-        : 18,
+      // age: createUserDto.age
+      //   ? new Date().getFullYear() - createUserDto.age
+      //   : 18,
+      age: createUserDto.age,
       sex: createUserDto.sex,
     });
 

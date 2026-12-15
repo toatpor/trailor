@@ -18,7 +18,7 @@ import { RegionEntity } from 'src/region/region.entity';
 import { ProvinceEntity } from 'src/province/province.entity';
 
 @Entity('booking')
-@Check('capacity <= 8')
+@Check('capacity <= 10')
 @Check('capacity >= 0')
 export class BookingEntity {
   @Exclude()
@@ -29,7 +29,7 @@ export class BookingEntity {
   @Column({
     type: 'timestamp',
     default: formatISO(
-      formatInTimeZone(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss'),
+      formatInTimeZone(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ssXXX'),
     ),
     nullable: false,
   })

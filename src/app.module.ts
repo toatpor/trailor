@@ -36,6 +36,7 @@ import { ProvinceModule } from './province/province.module';
         username: configService.get('databaseConfig.user'),
         password: configService.get('databaseConfig.password'),
         database: configService.get('databaseConfig.db'),
+        timezone: 'Z',
       }),
     }),
     UserModule,

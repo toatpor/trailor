@@ -1,4 +1,4 @@
-DELETE http://localhost:3000/booking/61
+DELETE http://localhost:3000/booking/527
 Content-Type: application/json
 Accept: application/json
 

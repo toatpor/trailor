@@ -1,0 +1,9 @@
+PATCH http://localhost:3000/user/updateAge
+Content-Type: application/json
+{
+    // "name":"กันตวัฒน์",
+    // "lastName": "มาแปะ",
+    // "tel": "0856696925",
+    // "sex": "male"
+    // "age": 1986
+}

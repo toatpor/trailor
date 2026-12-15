@@ -26,6 +26,7 @@ export class CreateBookingNorthProvider {
 
     const tuesdayAndFriday = allDaysInInterval.filter((date) => {
       const daysOfWeek = getDay(date);
+
       return daysOfWeek === 2 || daysOfWeek === 5;
     });
 
@@ -50,19 +51,19 @@ export class CreateBookingNorthProvider {
       createBookingDto.province,
     );
 
-    // console.log(tuesdayAndFriday);
-
     for (const day of tuesdayAndFriday) {
-      const booking = this.bookingRepository.create({
-        departureDate: addHours(day, 7),
-        arriveDate: addDays(addHours(day, 7), 1),
-        from,
-        trailer,
-        to,
-        province,
-      });
+      console.log(addDays(day, 1));
+      // console.log(addDays(addHours(day, 7), 1));
 
-      await this.bookingRepository.save(booking);
+      // const booking = this.bookingRepository.create({
+      //   departureDate: addHours(day, 7),
+      //   arriveDate: addDays(addHours(day, 7), 1),
+      //   from,
+      //   trailer,
+      //   to,
+      //   province,
+      // });
+      // await this.bookingRepository.save(booking);
     }
 
     return { message: 'Chaingmai Schedule was created successfully' };

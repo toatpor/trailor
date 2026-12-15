@@ -1,7 +1,8 @@
-PATCH http://localhost:3000/trailer/2
+PATCH http://localhost:3000/trailer/6
 Content-Type: application/json
 Accept: application/json
 
 {
-    "actExpire": "2025-06-30T00:00:00Z"
+    // "actExpire": "2025-06-30T00:00:00Z"
+    "registration": "750108"
 }

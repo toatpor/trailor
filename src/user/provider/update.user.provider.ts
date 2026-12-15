@@ -21,15 +21,17 @@ export class UpdateUserProvider {
       throw new BadRequestException(
         'Please check your user id, provide exist user id',
       );
+    console.log(updateUserDto.tel);
 
     user.name = updateUserDto?.name ?? user.name;
     user.lastName = updateUserDto?.lastName ?? user.lastName;
     user.sex = updateUserDto?.sex ?? user.sex;
     user.tel = updateUserDto?.tel ?? user.tel;
-    user.age =
-      updateUserDto.age == new Date().getFullYear() - 18
-        ? user.age
-        : new Date().getFullYear() - updateUserDto?.age;
+    // user.age =
+    //   updateUserDto.age == new Date().getFullYear() - 18
+    //     ? user.age
+    //     : new Date().getFullYear() - updateUserDto?.age;
+    user.age = updateUserDto.age;
 
     try {
       await this.userRepository.save(user);

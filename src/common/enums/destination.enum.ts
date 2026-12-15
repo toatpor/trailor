@@ -2,6 +2,7 @@ export enum DestinationEnum {
   bangkok = 'bangkok',
   // chiangmai
   ayutthaya = 'ayutthaya',
+  pathumthani = 'pathumthani',
   angthong = 'angthong',
   singburi = 'singburi',
   chainat = 'chainat',
@@ -12,7 +13,8 @@ export enum DestinationEnum {
   lamphun = 'lamphun',
   chiangmai = 'chiangmai',
   maehongson = 'maehongson',
-  //chianglai
+
+  //chiangrai
   chiangrai = 'chiangrai',
   phichit = 'phichit',
   phitsanulok = 'phitsanulok',
@@ -34,6 +36,8 @@ export enum DestinationEnum {
   songkhla = 'songkhla',
   phangnga = 'phangnga',
   samutsakhon = 'samutsakhon',
+  samutsongkhram = 'samutsongkhram',
+
   nakhonpathom = 'nakhonpathom',
   ratchaburi = 'ratchaburi',
 
@@ -55,6 +59,8 @@ export enum DestinationEnum {
   mukdahan = 'mukdahan',
   kalasin = 'kalasin',
   nongkhai = 'nongkhai',
+  nongbualamphu = 'nongbualamphu',
+  loei = 'loei',
 
   // east
 

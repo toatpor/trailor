@@ -1,9 +1,13 @@
-PATCH http://localhost:3000/detail/89
-Content-Type: application/json
+PATCH http://localhost:3000/detail/437
 Accept: application/json 
+Content-Type: application/json
+
 {
-   // "booking": "43"
-   // "pick": "bangkok",
-   // "drop": "krabi"
-   "remark": "ยอดค้าง 4300 , ลงรถที่ แม็คโครบางบอน 089-9994662 ,085-212-6996"
+   "booking": 120
+   // "pick": "lamphun"
+   // "drop": "bangkok"
+   // "remark": "ส่งต่ออุดรธานี, รับรถที่ธีระคาร์แคร์ เบอร์ผู้ส่ง 0801069052"
+   // "deposits": 3500
+   // "cost": 4800
+   // "price" : 4800
 }

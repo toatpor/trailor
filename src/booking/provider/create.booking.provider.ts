@@ -11,6 +11,7 @@ import { TrailerService } from 'src/trailer/tralier.service';
 import { RegionServiceService } from 'src/region/region.service.service';
 import { RegionsEnum } from 'src/common/enums/region.enum';
 import { ProvinceService } from 'src/province/province.service';
+import { subHours } from 'date-fns';
 
 @Injectable()
 export class CreateBooking {
@@ -46,6 +47,8 @@ export class CreateBooking {
 
     const booking = this.bookingRepository.create({
       ...createBookingDto,
+      departureDate: subHours(createBookingDto.departureDate, 7),
+      arriveDate: subHours(createBookingDto.arriveDate, 7),
       from,
       to,
       trailer,

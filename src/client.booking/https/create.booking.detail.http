@@ -3,24 +3,27 @@ Content-Type: application/json
 Accept: application/json 
 
 {
-     "brand": "mazda",
-    "model": "cx3",
-    "registration": "6กล4640",
-    "name": "owner",
-    "lastName": "owner",
-    "tel": "0872555566",
-    // "age": 1990,
+    "brand": "datsun",
+    "model": "620",
+    "registration": "ผบ4772",
+    "name": "ยุรนันท์",
+    "lastName": "กิจรักษ์",
+    "tel": "0834777375",
+    "age": 1981,
     "sex": "male",
-    "pick": "phuket",
-    // last destination
+    "pick": "chiangrai",
     "drop": "bangkok",
-    "booking": "46"
-    // "remark": "ยอดค้างชำระ 4900, ผู้ส่ง ระพรรณ 0945599592"
+    // last desti2nationf
+    "booking": "123",
+    "price":  5500, 
+    "deposits": 1000
+    // "remark": "ผู้รับ คุณ เอก 0887522437"
     // "isbig": true,
     // "transit": true
-}
+// read data from data-Shee1.csv make object for each row then send raw POST request to 
+//  http://localhost:3000/detail, custom Header, Content-Type: application/json
 
-
+    // 0994863131 พี่ยา 3800
 
     // ab7    
     // "name":"dummy",
@@ -57,4 +60,4 @@ Accept: application/json
     // "lastName": "ซาฟารี",
     // "tel": "0817665074",
 
-    
+}

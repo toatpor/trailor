@@ -32,4 +32,9 @@ export class UserController {
   ) {
     return this.userService.updateCustomer(id, updateUserDto);
   }
+
+  @Patch('updateAge')
+  public async updateAge() {
+    return this.userService.updateAllUserAge();
+  }
 }
