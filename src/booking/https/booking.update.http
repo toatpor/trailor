@@ -1,11 +1,11 @@
-PATCH http://localhost:3000/booking/102
+PATCH http://localhost:3000/booking/133
 Content-Type: application/json
 Accept: application/json 
 
 
 {
-"departureDate": "2026-12-25T00:00:00Z",
-"arriveDate": "2026-12-26T00:00:00Z"
+"departureDate": "2026-12-22T00:00:00Z",
+"arriveDate": "2026-12-24T00:00:00Z"
 // "status": "pending",
 // "from" : "central",
 // "to" : "isarn"

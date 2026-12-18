@@ -1,13 +1,13 @@
-PATCH http://localhost:3000/detail/437
+PATCH http://localhost:3000/detail/461
 Accept: application/json 
 Content-Type: application/json
 
 {
-   "booking": 120
-   // "pick": "lamphun"
-   // "drop": "bangkok"
-   // "remark": "ส่งต่ออุดรธานี, รับรถที่ธีระคาร์แคร์ เบอร์ผู้ส่ง 0801069052"
-   // "deposits": 3500
-   // "cost": 4800
-   // "price" : 4800
+   "booking": 97
+   "pick": "lamphun"
+   "drop": "bangkok"
+   "remark": "ส่งต่ออุดรธานี, รับรถที่ธีระคาร์แคร์ เบอร์ผู้ส่ง 0801069052"
+   "deposits": 3500
+   "cost": 4800
+   "price" : 4800
 }
