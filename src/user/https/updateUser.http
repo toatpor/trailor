@@ -1,9 +1,9 @@
-PATCH http://localhost:3000/user/updateCustomer/354
+PATCH http://localhost:3000/user/updateCustomer/422
 Content-Type: application/json
 {
- "name": "คุณ",
- "lastName": "ศรายุทธ"
-//  "tel": "0855106610"
+//  "name": "คุณ",
+//  "lastName": "ศรายุทธ"
+ "tel": "0874239701"
 //  "sex" : "female"
 // "age": 1987
 }

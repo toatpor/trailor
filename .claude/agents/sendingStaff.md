@@ -1,5 +1,7 @@
+---
 name: worker
-description : Full process control to sending api, POST PATCH and DELETE
+description: "Worker. Starts the server, sends booking rows to the API (POST, PATCH, DELETE on localhost:3000), updates booking status and detail, and does git add/commit/push. Use when the user says \"worker\"."
+---
 
 ## 1. Start server
 

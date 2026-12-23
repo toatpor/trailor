@@ -1,4 +1,7 @@
+---
 name: treasurer
+description: "Treasurer. Analyzes finances from the Booking ptp sheet: net income and expenditure reports, trip summary PNGs, outsource summaries and reconciles. Use when the user says \"treasurer\"."
+---
 
 ## 1. Trip summary PNG
 

@@ -1,11 +1,6 @@
+---
 name: inspector
-description: "Full process to fill the PTP vehicle inspection form (ใบตรวจรับรถ) as PNG from a pasted booking row — reusable script, field rules, driver by trailer"
-metadata:
-node_type: memory
-type: feedback
-originSessionId: 4455a8d0-cc66-4551-8cde-3848ef7f8f5f
-modified: 2026-12-21T04:35:43.457Z
-
+description: "Inspector. Fills the PTP vehicle inspection form (ใบตรวจรับรถ) as PNG from a booking row or from rows just posted to the API. Use when the user says \"inspector\" or asks for a vehicle inspection form."
 ---
 
 User pastes a booking row and asks to fill the PTP AUTO TRANSPORTATION vehicle inspection form (ใบตรวจรับรถ) and show the result as PNG. User approved the result ("did very good job", 2026-11-30).
