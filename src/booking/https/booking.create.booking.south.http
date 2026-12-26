@@ -1,9 +1,9 @@
-POST http://localhost:3000/booking/create-booking-south/?numberBooking=4&manyDay=6&date=2027-01-08
+POST http://localhost:3000/booking/create-booking-south/?numberBooking=4&manyDay=6&date=2027-01-07
 Content-Type : application/json
 Accept: application/json
 {
-"from" : "central",
-"to" : "south",
+"from" : "south",
+"to" : "central",
 "trailer" : "2",
 "province":  [1,20,21,22,23,24,25,26,27,28,46,47]
 

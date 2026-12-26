@@ -29,6 +29,45 @@ description: "Worker. Starts the server, sends booking rows to the API (POST, PA
 **Get:** a short table of the new `detail` rows (id, bookingId, price, deposits, registration).
 Each POST adds 1,000 to the booking deposit even when the row's deposit is 0. Claude reports this and asks before fixing anything.
 
+**Body format:** send one JSON **object** per row. The sample is `src/client.booking/https/create.booking.detail.http`.
+
+```json
+{"brand":"ford","model":"ranger","registration":"กข1234","name":"ชื่อ","lastName":"นามสกุล","tel":"0800000000","age":1990,"sex":"male","pick":"bangkok","drop":"udon","booking":159,"price":4500,"deposits":0,"remark":"..."}
+```
+
+- Write the body to a file. Send it with `curl -X POST localhost:3000/detail -H "Content-Type: application/json; charset=utf-8" --data-binary @file`.
+- Don't send the sheet-style array (`[["ford","ranger",...]]`). The API returns 400 for it.
+- Remove spaces inside plates. If a spelling isn't in the enum, use the enum value instead, e.g. "phanggna" becomes `phangnga`.
+
+**Defaults when a value is missing (user rule, 2026-12-26).** Don't ask the user about these:
+
+- No birth year: send the current year.
+- No sex: send `male`.
+- Deposit and price: always send the user's typed value, even when a slip shows something else.
+
+**No booking for the route and date:** skip that row and report it. Never create a booking.
+
+## 2b. Two workers at once
+
+**Say:** "2 workers and inspector do your job" + paste rows
+
+**Main Claude does:**
+
+1. Asks about any odd values first with AskUserQuestion, because workers can't ask the user.
+2. Splits the rows between two workers **by booking**, so no booking is handled by both.
+   Each POST reads and rewrites the booking's capacity and deposit, so two parallel posts to one booking can lose an update.
+3. Starts both workers in the background at the same time.
+
+**Each worker:**
+
+- Posts only its own rows and bookings.
+- Doesn't start or stop the server: one restart breaks the other worker.
+- Doesn't run git.
+
+**Get:** when both are done, the inspector makes every form in one go. Main Claude reports one table: detail, booking, trailer, trip.
+
+**Multi-leg trips:** one car on two trips is stored as one detail per leg, e.g. Chiangmai→Bangkok, then Bangkok→Phangnga. If the user then edits a form to show the whole trip (final destination, combined deposit and total), only the form changes. The DB keeps one detail per leg. Don't ask about the mismatch.
+
 ## 2. Update booking status
 
 **Say:** "update status to arrived" or "update depart trip"

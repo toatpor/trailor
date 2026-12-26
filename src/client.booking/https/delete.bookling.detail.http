@@ -1,4 +1,4 @@
-DELETE http://localhost:3000/detail/434	
+DELETE http://localhost:3000/detail/341	
 Content-Type: application/json
 Accept: application/json 
 

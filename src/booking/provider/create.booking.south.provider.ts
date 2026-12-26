@@ -35,7 +35,7 @@ export class CreateMultipleBooking {
     }
 
     const arriveDate = departDate.map((x) =>
-      addDays(x, createMultipleBookingDto.from == 'south' ? 2 : 1),
+      addDays(x, createMultipleBookingDto.from == 'south' ? 2 : 2),
     );
 
     for (const [index, element] of departDate.entries()) {
@@ -74,7 +74,7 @@ export class CreateMultipleBooking {
         province,
       });
 
-      // await this.bookingRepository.save(booking);
+      await this.bookingRepository.save(booking);
     }
   }
 }

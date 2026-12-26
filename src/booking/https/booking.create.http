@@ -4,18 +4,16 @@ Accept : application/json
 
 
 {
-"departureDate": "2026-12-29T00:00:00Z",
-"arriveDate": "2026-12-30T00:00:00Z",
+"departureDate": "2027-01-02T00:00:00Z",
+"arriveDate": "2027-01-03T00:00:00Z",
 "status": "pending",    
-"from" : "central",
-"to" : "chiangmai",
+"from" : "chiangmai",
+"to" : "central",
 
 // 3 เพชร  อังคาร ศุกร์ | 5 หนึ่ง เชียงราย | 4 ต้า อีสาน | 1 south สายใต้ | 2 north สายเหนือ 
 "trailer" : 3,
 
-"province":    [1,2,3,4,5,6,7,8,9,10,11,12,61]
-
-
+"province":     [1,2,3,4,5,6,7,8,9,10,11,12,61]
 
 
 
